@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">RemMeta</string>
+    <string name="app_tagline">Offline • Lossless • 5× Parallel</string>
+    <string name="mode_match_original">Match Original</string>
+    <string name="mode_deep_clean">Deep Clean</string>
+    <string name="auto_bake_label">Auto-bake rotation</string>
+    <string name="auto_bake_desc">Rotates pixels if EXIF Orientation is set, then removes the tag</string>
+    <string name="modify_original_label">Modify original</string>
+    <string name="modify_original_desc">Overwrites the same file in its selected folder instead of creating a _clean copy</string>
+    <string name="modify_original_warning">Originals will be overwritten in-place and cannot be undone.</string>
+    <string name="empty_title">Select images to scrub</string>
+    <string name="empty_subtitle">Pick as many JPG, PNG, WebP, GIF, or HEIC images as you want. Processes 5 images in parallel completely offline.</string>
+    <string name="select_images_btn">Select Images</string>
+    <string name="rules_title">Metadata Removal Coverage</string>
+</resources>

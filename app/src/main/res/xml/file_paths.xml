@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="clean_cache"
+        path="cleaned/" />
+    <external-path
+        name="clean_pictures"
+        path="Pictures/RemMeta/" />
+</paths>

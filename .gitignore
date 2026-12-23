@@ -1,0 +1,20 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.log
+
+# Keep release APK in apk/ folder tracked for distribution
+!apk/
+!apk/*.apk
+
+# Keystores & signing credentials (never commit private signing keys)
+*.jks
+*.keystore
+keystore.properties

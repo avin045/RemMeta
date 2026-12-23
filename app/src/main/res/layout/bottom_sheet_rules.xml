@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/bg_canvas"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_pill" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/rules_title"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Strips all AI provenance and non-essential tracking metadata compared against a clean original.jpg baseline."
+        android:textColor="@color/text_secondary"
+        android:textSize="12.5sp" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:maxHeight="360dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_surface_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ChatGPT / OpenAI PNG (caBX chunk)"
+                    android:textColor="@color/accent_amber_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Alg, Pad, Hash, Name (jumbf manifest), Item0–Item3, Item1Pad, Item1RValsOcspVals, Item1SigTst2TstTokensVal, Title, JUMDType, JUMDLabel, Signature, InstanceID, ActionsWhen, ActionsAction, ActionsDigitalSourceType, ActionsSoftwareAgentName/Version, C2PAIcon*, C2PAHashDataSalt, C2PAActionsV2Salt, Exclusions*, AllActionsIncluded, Created_Assertions*, Claim_Generator_Info*"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_surface_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Claude / Anthropic JPEG (APP11 marker)"
+                    android:textColor="@color/accent_amber_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="APP11 JUMBF/C2PA manifest: Relationship (parentOf), ActionsAction (com.anthropic.claude.provided), ActionsDescription, ActionsSoftwareAgentName (Claude), ActionsParametersIngredients*, ActionsParametersComAnthropicOrigin-Confidence, C2PAIngredientV3Salt, Claim_Generator_InfoName (Anthropic Files), Signature, InstanceID, Hash/Salt/Exclusions"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_surface_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gemini / Picasa PNG (zTXt Raw APP1, sBIT, eXIf)"
+                    android:textColor="@color/accent_worker_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Warning (JUMBFBox pointer), Creator/Software (Picasa), ExifVersion, ExifByteOrder, ExifImageWidth/Height, Orientation, X/YResolution, ResolutionUnit, InteropIndex/Version, ImageUniqueID, ThumbnailImage/Length/Offset, SignificantBits (sBIT), tEXt/zTXt/iTXt/tIME/pHYs"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_surface_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Deep Clean Mode (Zero Metadata)"
+                    android:textColor="@color/accent_emerald_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Additionally removes ICC_Profile (APP2 / iCCP / ICCP): ProfileID, ProfileCMMType, ProfileCreator, ProfileDateTime, ProfileCopyright, ProfileDescription, DeviceManufacturer, Red/Green/BlueTRC, MatrixColumns, ChromaticAdaptation, sRGB, gAMA, cHRM — plus WebP EXIF/XMP/C2PA/JUMB, GIF comments, and any hidden trailing bytes after EOI/IEND."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRulesClose"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="14dp"
+        android:text="Got it"
+        android:textAllCaps="false"
+        app:cornerRadius="12dp" />
+
+</LinearLayout>

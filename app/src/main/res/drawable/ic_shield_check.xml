@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Clean photo frame -->
+    <path
+        android:fillColor="#0F1D32"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.6"
+        android:pathData="M5,5h11a2.5,2.5 0 0,1 2.5,2.5v9A2.5,2.5 0 0,1 16,19H5a2.5,2.5 0 0,1 -2.5,-2.5v-9A2.5,2.5 0 0,1 5,5z" />
+    <!-- Sun & mountains -->
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M7.5,9.5m-1.4,0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M4.2,17l3.8,-4.3l2.6,2.6l2.3,-2l3.9,3.7H4.2z" />
+    <!-- Removed metadata tag badge -->
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M16,2.5h4a1.5,1.5 0 0,1 1.5,1.5v4l-5.5,-5.5z" />
+    <!-- Clean sparkle -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M20.5,13l0.7,1.8l1.8,0.7l-1.8,0.7l-0.7,1.8l-0.7,-1.8l-1.8,-0.7l1.8,-0.7z" />
+</vector>

@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle circular ambient glow ring -->
+    <path
+        android:fillColor="#112A38"
+        android:pathData="M54,16A38,38 0 1,1 53.99,16Z" />
+
+    <!-- Clean rounded photo frame -->
+    <path
+        android:fillColor="#0F1D32"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.2"
+        android:pathData="M34,34h28a8,8 0 0,1 8,8v26a8,8 0 0,1 -8,8H34a8,8 0 0,1 -8,-8V42a8,8 0 0,1 8,-8z" />
+
+    <!-- Sun dot inside photo -->
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M41,45m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+
+    <!-- Clean mountain peaks inside photo -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M29,67l12,-14l8,8l7,-6l11,12a5,5 0 0,1 -5,6H34a5,5 0 0,1 -5,-6z" />
+
+    <!-- Bright diagonal sweep / eraser slash removing metadata tag -->
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M62,25h14a4,4 0 0,1 4,4v14l-18,-18z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M69,30l6,6M75,30l-6,6" />
+
+    <!-- Sparkle indicating spotless clean result -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M78,56l2,5l5,2l-5,2l-2,5l-2,-5l-5,-2l5,-2z" />
+</vector>

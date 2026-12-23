@@ -1,0 +1,31 @@
+<resources>
+    <color name="bg_canvas">#0B1120</color>
+    <color name="bg_surface">#111A2E</color>
+    <color name="bg_surface_elevated">#1A2640</color>
+    <color name="border_subtle">#253352</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <color name="brand_primary">#10B981</color>
+    <color name="brand_primary_dark">#059669</color>
+    <color name="brand_soft">#064E3B</color>
+
+    <color name="accent_emerald_bg">#064E3B</color>
+    <color name="accent_emerald_text">#6EE7B7</color>
+
+    <color name="accent_worker_solid">#0EA5E9</color>
+    <color name="accent_worker_bg">#0C4A6E</color>
+    <color name="accent_worker_text">#7DD3FC</color>
+
+    <color name="accent_amber_bg">#451A03</color>
+    <color name="accent_amber_text">#FCD34D</color>
+
+    <color name="accent_error_bg">#450A0A</color>
+    <color name="accent_error_text">#FCA5A5</color>
+
+    <color name="pill_neutral">#1E293B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ic_launcher_bg">#0B1120</color>
+</resources>
