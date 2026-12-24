@@ -8,6 +8,10 @@
     <string name="modify_original_label">Modify original</string>
     <string name="modify_original_desc">Overwrites the same file in its selected folder instead of creating a _clean copy</string>
     <string name="modify_original_warning">Originals will be overwritten in-place and cannot be undone.</string>
+    <string name="tab_remove_meta">Remove Meta</string>
+    <string name="tab_copy_meta">Copy Meta</string>
+    <string name="copy_clear_target_label">Clear target metadata first</string>
+    <string name="copy_clear_target_desc">Removes existing tags on target before pasting selected blocks</string>
     <string name="empty_title">Select images to scrub</string>
     <string name="empty_subtitle">Pick as many JPG, PNG, WebP, GIF, or HEIC images as you want. Processes 5 images in parallel completely offline.</string>
     <string name="select_images_btn">Select Images</string>

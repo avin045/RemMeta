@@ -1,9 +1,9 @@
 # RemMeta
 
-**Inspect, select, and losslessly remove AI provenance & hidden metadata from images on Android — 100% offline, 5× parallel, and only 1.73 MiB.**
+**Inspect, select, copy, and losslessly remove AI provenance & hidden metadata across images on Android — 100% offline, 5× parallel, and only 1.76 MiB.**
 
-[![Release](https://img.shields.io/badge/release-v1.3.0-10B981)](https://github.com/avin045/RemMeta/releases/latest)
-[![APK Size](https://img.shields.io/badge/APK%20size-1.73%20MiB-0EA5E9)](https://github.com/avin045/RemMeta/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.4.0-10B981)](https://github.com/avin045/RemMeta/releases/latest)
+[![APK Size](https://img.shields.io/badge/APK%20size-1.76%20MiB-0EA5E9)](https://github.com/avin045/RemMeta/releases/latest)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-3DDC84)](https://github.com/avin045/RemMeta/releases/latest)
 [![Offline](https://img.shields.io/badge/network-0%20permissions%20(offline)-111A2E)](docs/SECURITY_AND_SIGNING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
@@ -12,20 +12,20 @@
 
 ## Download Latest APK
 
-Grab the signed release APK from the **[Releases page](https://github.com/avin045/RemMeta/releases/latest)** (or directly from [`apk/RemMeta-v1.3.0.apk`](apk/RemMeta-v1.3.0.apk)):
+Grab the signed release APK from the **[Releases page](https://github.com/avin045/RemMeta/releases/latest)** (or directly from [`apk/RemMeta-v1.4.0.apk`](apk/RemMeta-v1.4.0.apk)):
 
 | Field | Value |
 |---|---|
-| **Version** | `v1.3.0` (`versionCode = 4`) |
+| **Version** | `v1.4.0` (`versionCode = 5`) |
 | **Package ID** | `com.remmeta.app` |
-| **File** | `RemMeta-v1.3.0.apk` |
-| **Size** | **1.73 MiB** (`1,818,725` bytes) |
-| **SHA-256** | `aee7d4ec945ff6a92f631bad1dee8e8cf3827ca7a5079b2c329885d266251823` |
+| **File** | `RemMeta-v1.4.0.apk` |
+| **Size** | **1.76 MiB** (`1,844,425` bytes) |
+| **SHA-256** | `d7c796d65dde6bc6ffb79bdfb049b8b7a6612dc2b963cba7dcd7096a68a5f58f` |
 | **Signing** | RSA-4096 release certificate (`CN=RemMeta, OU=Release, O=RemMeta App, C=IN`), APK Signature Scheme **v2 + v3** |
 | **Compatibility** | Android 8.0 Oreo (API 26) → Android 15 (API 35) |
-| **Output folder** | `Pictures/RemMeta/` (`_clean.<ext>`), or **same selected folder** when **Modify original** is enabled |
+| **Output folder** | `Pictures/RemMeta/` (`_clean.<ext>` / `_meta.<ext>`), or **same selected folder** when **Modify original** is enabled |
 
-> **Upgrading from an older `CleanMeta` build?** Because the app was rebranded to `RemMeta` (`com.remmeta.app`) and signed with a dedicated release certificate, uninstall any old `CleanMeta` APK after installing `RemMeta`.
+> **Upgrading from an older build?** If Android rejects an in-place update due to a rotated release certificate, uninstall the previous `RemMeta`/`CleanMeta` version first before installing `v1.4.0`.
 
 ---
 
@@ -91,6 +91,16 @@ Unlike heavy apps that decode and re-compress your photos (losing quality and bl
 - Crisp light and dark (obsidian) themes that follow your system setting automatically.
 - Custom **RemMeta** adaptive vector icon (rounded photo frame with peeled/removed metadata corner tag & sparkle).
 
+### 9. `Copy Meta` Tab — Selective Cross-Format Metadata Transfer
+- Switch to the **`Copy Meta`** tab at the top of the app to copy metadata from **1 source image** into **1 or many target images** (processed **5× in parallel**).
+- **Per-block checkboxes** (all checked by default, plus **`All`** / **`None`** quick actions) let you choose *exactly* which metadata blocks (`EXIF`, `XMP`, `C2PA / JUMBF`, `ICC_Profile`, `COM`, `zTXt`, `tEXt`, trailing bytes, etc.) to copy.
+- **Full cross-format support:**
+  - Same-format copies (`JPEG→JPEG`, `PNG→PNG`, `WebP→WebP`, `GIF→GIF`) preserve original segments/chunks **byte-for-byte**.
+  - Cross-format copies normalize payloads cleanly (e.g., PNG `caBX` ↔ JPEG `APP11`, PNG `eXIf`/`zTXt APP1` ↔ JPEG `APP1` ↔ WebP `EXIF`, `iCCP` ↔ multi-segment `APP2` ↔ WebP `ICCP`, and auto-synthesizing WebP `VP8X` headers with accurate flag bits).
+  - Unsupported target formats (e.g., `HEIC`/`AVIF`/`BMP`) are converted cleanly before injecting; format-unsupported blocks (e.g., `EXIF` into `GIF`) are transparently listed as **Skipped**.
+- Includes **`Clear target metadata first`** (default ON; turn OFF to merge with existing target metadata) and **`Modify original`** (in-place overwrite with confirmation dialog & `MediaStore.createWriteRequest()` consent).
+- Tap **`VIEW META`** on any finished target to inspect the exact resulting metadata inside the new image!
+
 ---
 
 ## Cleaning Modes
@@ -135,7 +145,7 @@ See **[docs/METADATA_REFERENCE.md](docs/METADATA_REFERENCE.md)** for the full ta
 ```text
 RemMeta/
 ├── apk/
-│   └── RemMeta-v1.3.0.apk                # Prebuilt release-signed APK (1.73 MiB, v2+v3)
+│   └── RemMeta-v1.4.0.apk                # Prebuilt release-signed APK (1.76 MiB, v2+v3)
 ├── app/
 │   ├── build.gradle.kts                  # com.remmeta.app, AGP 8.5.2, Kotlin 1.9.24, R8 + v2/v3 signing
 │   ├── proguard-rules.pro                # Minimal R8 keep rules
@@ -143,24 +153,27 @@ RemMeta/
 │       ├── main/
 │       │   ├── AndroidManifest.xml       # Minimal permissions, SEND/SEND_MULTIPLE, FileProvider
 │       │   ├── java/com/cleanmeta/app/
-│       │   │   ├── metadata/             # Pure-Kotlin binary parsers & selective strippers
+│       │   │   ├── metadata/             # Pure-Kotlin binary parsers, strippers & cross-format copier
 │       │   │   │   ├── BinaryHelpers.kt
 │       │   │   │   ├── GifMetadataStripper.kt
 │       │   │   │   ├── JpegMetadataStripper.kt
+│       │   │   │   ├── MetadataCopier.kt
 │       │   │   │   ├── MetadataEngine.kt
 │       │   │   │   ├── MetadataModels.kt
 │       │   │   │   ├── PngMetadataStripper.kt
 │       │   │   │   └── WebpMetadataStripper.kt
 │       │   │   ├── processing/
-│       │   │   │   └── ImageProcessor.kt # 5× parallel Semaphore runner, in-place overwrite & MediaStore save
+│       │   │   │   └── ImageProcessor.kt # 5× parallel Semaphore runner (remove & copy), overwrite & save
 │       │   │   ├── ui/
+│       │   │   │   ├── CopyTargetAdapter.kt
 │       │   │   │   ├── ImageQueueAdapter.kt
-│       │   │   │   └── MainActivity.kt   # Writable SAF picker, VIEW META checkbox inspector
+│       │   │   │   └── MainActivity.kt   # Remove/Copy tabs, writable SAF picker & checkbox inspector
 │       │   │   └── util/
 │       │   │       └── FormatUtils.kt
 │       │   └── res/                      # Material 3 light/dark themes, RemMeta icon & XML layouts
 │       └── test/java/com/cleanmeta/app/metadata/
-│           └── MetadataEngineTest.kt     # 7 JVM unit tests covering formats & selective keep
+│           ├── MetadataCopierTest.kt     # 6 JVM tests for same/cross-format selective metadata copying
+│           └── MetadataEngineTest.kt     # 7 JVM tests covering formats & selective keep
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── METADATA_REFERENCE.md

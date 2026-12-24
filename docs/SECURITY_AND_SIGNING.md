@@ -76,10 +76,10 @@ sha256sum app/build/outputs/apk/release/app-release.apk
 
 ---
 
-## 4. Official `RemMeta-v1.3.0.apk` Verification Details
+## 4. Official `RemMeta-v1.4.0.apk` Verification Details
 
-- **SHA-256 (APK):** `aee7d4ec945ff6a92f631bad1dee8e8cf3827ca7a5079b2c329885d266251823`
+- **SHA-256 (APK):** `d7c796d65dde6bc6ffb79bdfb049b8b7a6612dc2b963cba7dcd7096a68a5f58f`
 - **Signer DN:** `CN=RemMeta, OU=Release, O=RemMeta App, C=IN`
-- **Signer Certificate SHA-256:** `ec2f85fa3c2f0e28d4136bcbad862f1cf8aa03a822baee99a4a2ae55957af387`
+- **Signer Certificate SHA-256:** `7dc67bee7c87d558a6c986f496f9ceab4cd6911eb48be0fb6f44644ed47e2d04`
 - **Key Algorithm:** RSA 4096-bit
 - **Signature Schemes:** v2 (`true`), v3 (`true`)

@@ -119,6 +119,23 @@ object BinaryHelpers {
         }
     }
 
+    fun deflateSafe(raw: ByteArray): ByteArray {
+        val deflater = java.util.zip.Deflater()
+        return try {
+            deflater.setInput(raw)
+            deflater.finish()
+            val out = ByteArrayOutputStream()
+            val buf = ByteArray(4096)
+            while (!deflater.finished()) {
+                val count = deflater.deflate(buf)
+                if (count > 0) out.write(buf, 0, count)
+            }
+            out.toByteArray()
+        } finally {
+            deflater.end()
+        }
+    }
+
     /**
      * Decodes ImageMagick-style PNG "Raw profile type APP1" / "Raw profile type exif" hex payloads
      * (seen in gemini.png). Returns the inner raw binary segment bytes if valid.

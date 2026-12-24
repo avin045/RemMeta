@@ -46,6 +46,16 @@ object FormatUtils {
         return "$cleanStem.$extension"
     }
 
+    fun buildMetaCopyFileName(originalName: String, extension: String): String {
+        val base = originalName.substringAfterLast('/').substringAfterLast('\\')
+        val stem = base.substringBeforeLast('.', base)
+            .replace(Regex("[^A-Za-z0-9._\\- ]"), "_")
+            .trim()
+            .ifEmpty { "image" }
+        val outStem = if (stem.endsWith("_meta")) stem else "${stem}_meta"
+        return "$outStem.$extension"
+    }
+
     fun loadThumbnail(context: Context, uri: Uri, targetPx: Int = 160): Bitmap? {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

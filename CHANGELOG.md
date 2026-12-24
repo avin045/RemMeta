@@ -2,6 +2,15 @@
 
 All notable changes to **RemMeta** are documented here.
 
+## [1.4.0] — 2026-12-24
+### Added
+- **`Copy Meta` tab** for selective cross-format metadata copying from **1 source image** into **1 or many target images** (processed **5× in parallel**).
+- **Per-block checkboxes** in the Copy Meta pane (all checked by default, plus **`All`** / **`None`** buttons) so users choose exact blocks to transfer (`EXIF`, `XMP`, `C2PA / JUMBF`, `ICC_Profile`, `COM`, `zTXt`, `tEXt`, trailing bytes, etc.).
+- Pure-Kotlin **`MetadataCopier`** engine with byte-for-byte same-format copies (`JPEG`, `PNG`, `WebP`, `GIF`), normalized cross-format injection (e.g., PNG `caBX` ↔ JPEG `APP11`, `eXIf`/`zTXt APP1` ↔ `APP1` ↔ WebP `EXIF`, `iCCP` ↔ multi-segment `APP2` ↔ WebP `ICCP`, and automatic WebP `VP8X` chunk synthesis + dimension extraction).
+- **`Clear target metadata first`** toggle (default ON; turn OFF to merge with existing target tags) and **`Modify original`** toggle for in-place target overwrite.
+- Clean re-encode fallback for unsupported target formats (`HEIC`/`HEIF`/`AVIF`/`BMP`) and transparent **Skipped** reporting for container-unsupported blocks (e.g., `EXIF` → `GIF`).
+- 6 new JVM unit tests in `MetadataCopierTest` (**13/13 total passing**).
+
 ## [1.3.0] — 2026-12-22
 ### Added
 - **Per-block selective keep/remove checkboxes** inside the `VIEW META` pane:

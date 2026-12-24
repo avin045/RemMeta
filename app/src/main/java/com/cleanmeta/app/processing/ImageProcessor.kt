@@ -12,6 +12,7 @@ import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import com.cleanmeta.app.metadata.CleanMode
 import com.cleanmeta.app.metadata.ImageFormat
+import com.cleanmeta.app.metadata.MetadataCopier
 import com.cleanmeta.app.metadata.MetadataEngine
 import com.cleanmeta.app.metadata.MetadataFinding
 import com.cleanmeta.app.metadata.StripOutcome
@@ -98,7 +99,210 @@ data class BatchConfig(
     }
 }
 
+data class SourceScanResult(
+    val uri: Uri,
+    val fileName: String,
+    val sizeBytes: Long,
+    val format: ImageFormat,
+    val blocks: List<MetadataCopier.ExtractedBlock>,
+    val note: String = ""
+)
+
+data class CopyTargetItem(
+    val id: String,
+    val sourceUri: Uri,
+    val fileName: String,
+    val originalSizeBytes: Long,
+    val status: ItemStatus = ItemStatus.QUEUED,
+    val workerSlot: Int = 0,
+    val stageLabel: String = "Queued",
+    val format: ImageFormat = ImageFormat.OTHER,
+    val outputUri: Uri? = null,
+    val outputSizeBytes: Long = 0L,
+    val copiedCount: Int = 0,
+    val skippedCount: Int = 0,
+    val skippedReasons: List<String> = emptyList(),
+    val resultingFindings: List<MetadataFinding> = emptyList(),
+    val modifiedInPlace: Boolean = false,
+    val savedLocationLabel: String = "",
+    val methodLabel: String = "",
+    val elapsedMs: Long = 0L,
+    val errorMessage: String? = null
+)
+
+data class CopyBatchConfig(
+    val clearTargetFirst: Boolean = true,
+    val modifyOriginal: Boolean = false,
+    val parallelism: Int = BatchConfig.PARALLEL_WORKERS
+)
+
 class ImageProcessor(private val context: Context) {
+
+    /**
+     * Reads and extracts all copyable metadata blocks from a single source image.
+     */
+    suspend fun extractSourceMetadata(uri: Uri, fileName: String): SourceScanResult =
+        withContext(Dispatchers.IO) {
+            val rawBytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: throw IllegalStateException("Could not open source image")
+            val (format, blocks) = MetadataCopier.extract(rawBytes)
+            val note = when {
+                format == ImageFormat.OTHER ->
+                    "Source format has no direct binary metadata container (JPEG, PNG, WebP, GIF supported as source)."
+                blocks.isEmpty() -> "No copyable metadata blocks found in this image."
+                else -> ""
+            }
+            SourceScanResult(
+                uri = uri,
+                fileName = fileName,
+                sizeBytes = rawBytes.size.toLong(),
+                format = format,
+                blocks = blocks,
+                note = note
+            )
+        }
+
+    /**
+     * Copies user-selected metadata blocks from a source image into one or more target images
+     * with bounded 5-image parallelism. Supports cross-format transfer & HEIC/BMP target conversion.
+     */
+    suspend fun copyBatch(
+        targets: List<CopyTargetItem>,
+        selectedBlocks: List<MetadataCopier.ExtractedBlock>,
+        config: CopyBatchConfig,
+        onWorkerSlotsChanged: (Set<Int>) -> Unit,
+        onItemUpdated: (CopyTargetItem) -> Unit
+    ) = coroutineScope {
+        val maxWorkers = config.parallelism.coerceIn(1, 5)
+        val semaphore = Semaphore(permits = maxWorkers)
+        val slotMutex = Mutex()
+        val activeSlots = linkedSetOf<Int>()
+
+        suspend fun acquireSlot(): Int = slotMutex.withLock {
+            val slot = (1..maxWorkers).firstOrNull { it !in activeSlots } ?: 1
+            activeSlots.add(slot)
+            onWorkerSlotsChanged(activeSlots.toSet())
+            slot
+        }
+
+        suspend fun releaseSlot(slot: Int) = slotMutex.withLock {
+            activeSlots.remove(slot)
+            onWorkerSlotsChanged(activeSlots.toSet())
+        }
+
+        targets.map { item ->
+            async(Dispatchers.IO) {
+                semaphore.withPermit {
+                    val slot = acquireSlot()
+                    try {
+                        val started = item.copy(
+                            status = ItemStatus.PROCESSING,
+                            workerSlot = slot,
+                            stageLabel = "Reading…",
+                            errorMessage = null
+                        )
+                        onItemUpdated(started)
+
+                        val startMs = System.currentTimeMillis()
+                        val rawBytes = context.contentResolver.openInputStream(item.sourceUri)?.use { it.readBytes() }
+                            ?: throw IllegalStateException("Could not open target image")
+
+                        val originalFormat = MetadataEngine.detectFormat(rawBytes)
+                        val injectableBytes: ByteArray
+                        val convertedMethod: String?
+                        if (originalFormat == ImageFormat.OTHER) {
+                            onItemUpdated(started.copy(stageLabel = "Converting…"))
+                            val preferPng = selectedBlocks.any {
+                                it.category == com.cleanmeta.app.metadata.MetadataCategory.C2PA_JUMBF ||
+                                    it.category == com.cleanmeta.app.metadata.MetadataCategory.TEXT_CHUNK ||
+                                    it.category == com.cleanmeta.app.metadata.MetadataCategory.RESOLUTION_BITS
+                            } || item.fileName.endsWith(".png", true)
+                            val reencoded = reencodeCleanBitmap(rawBytes, orientation = 1, preferPng = preferPng)
+                                ?: throw IllegalStateException("Unsupported or unreadable target image")
+                            injectableBytes = reencoded.bytes
+                            convertedMethod = "Converted to ${reencoded.format.displayName} + Copied"
+                        } else {
+                            injectableBytes = rawBytes
+                            convertedMethod = null
+                        }
+
+                        onItemUpdated(started.copy(stageLabel = "Copying…"))
+                        val copyOutcome = MetadataCopier.copy(
+                            targetInput = injectableBytes,
+                            selectedBlocks = selectedBlocks,
+                            clearTargetFirst = config.clearTargetFirst && convertedMethod == null
+                        )
+
+                        val sameFormat = originalFormat == copyOutcome.targetFormat && originalFormat != ImageFormat.OTHER
+                        val savedUri: Uri
+                        val didModifyInPlace: Boolean
+                        val locationLabel: String
+
+                        if (config.modifyOriginal && sameFormat) {
+                            onItemUpdated(started.copy(stageLabel = "Overwriting…"))
+                            if (overwriteOriginalUri(item.sourceUri, copyOutcome.outputBytes)) {
+                                savedUri = item.sourceUri
+                                didModifyInPlace = true
+                                locationLabel = "Overwritten in same folder"
+                            } else {
+                                onItemUpdated(started.copy(stageLabel = "Saving copy…"))
+                                val name = FormatUtils.buildMetaCopyFileName(item.fileName, copyOutcome.targetFormat.extension)
+                                savedUri = saveCleanedImage(copyOutcome.outputBytes, name, copyOutcome.targetFormat.mimeType)
+                                didModifyInPlace = false
+                                locationLabel = "Saved copy in Pictures/RemMeta (original read-only)"
+                            }
+                        } else {
+                            onItemUpdated(started.copy(stageLabel = "Saving…"))
+                            val name = FormatUtils.buildMetaCopyFileName(item.fileName, copyOutcome.targetFormat.extension)
+                            savedUri = saveCleanedImage(copyOutcome.outputBytes, name, copyOutcome.targetFormat.mimeType)
+                            didModifyInPlace = false
+                            locationLabel = if (config.modifyOriginal && !sameFormat) {
+                                "Saved .${copyOutcome.targetFormat.extension} copy (format changed)"
+                            } else {
+                                "Saved in Pictures/RemMeta"
+                            }
+                        }
+
+                        val elapsed = (System.currentTimeMillis() - startMs).coerceAtLeast(1L)
+                        onItemUpdated(
+                            item.copy(
+                                status = ItemStatus.DONE,
+                                workerSlot = 0,
+                                stageLabel = if (didModifyInPlace) "Updated ✓" else "Copied ✓",
+                                format = copyOutcome.targetFormat,
+                                originalSizeBytes = rawBytes.size.toLong(),
+                                outputUri = savedUri,
+                                outputSizeBytes = copyOutcome.outputBytes.size.toLong(),
+                                copiedCount = copyOutcome.copiedBlocks.size,
+                                skippedCount = copyOutcome.skippedBlocks.size,
+                                skippedReasons = copyOutcome.skippedBlocks.map { "${it.first.marker}: ${it.second}" },
+                                resultingFindings = copyOutcome.resultingFindings,
+                                modifiedInPlace = didModifyInPlace,
+                                savedLocationLabel = locationLabel,
+                                methodLabel = convertedMethod ?: "Lossless Binary Copy",
+                                elapsedMs = elapsed,
+                                errorMessage = null
+                            )
+                        )
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        onItemUpdated(item.copy(status = ItemStatus.QUEUED, workerSlot = 0, stageLabel = "Cancelled"))
+                        throw e
+                    } catch (e: Exception) {
+                        onItemUpdated(
+                            item.copy(
+                                status = ItemStatus.ERROR,
+                                workerSlot = 0,
+                                stageLabel = "Failed",
+                                errorMessage = e.message ?: "Unexpected error"
+                            )
+                        )
+                    } finally {
+                        releaseSlot(slot)
+                    }
+                }
+            }
+        }.awaitAll()
+    }
 
     /**
      * Scans queued images (up to 5 in parallel) right after selection so users can tap VIEW META
