@@ -1,4 +1,4 @@
-package com.cleanmeta.app.metadata
+package com.remmeta.app.metadata
 
 enum class CleanMode(val label: String, val shortDescription: String) {
     MATCH_ORIGINAL(

@@ -1,4 +1,4 @@
-package com.cleanmeta.app.metadata
+package com.remmeta.app.metadata
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

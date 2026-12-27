@@ -14,7 +14,7 @@ Thank you for helping keep images private and metadata-free!
    ```
 
 ## Guidelines
-- **Keep the metadata engine pure Kotlin:** Everything inside `app/src/main/java/com/cleanmeta/app/metadata/` must remain free of Android framework imports so it stays 100% unit-testable on the JVM.
+- **Keep the metadata engine pure Kotlin:** Everything inside `app/src/main/java/com/remmeta/app/metadata/` must remain free of Android framework imports so it stays 100% unit-testable on the JVM.
 - **Preserve deterministic `blockKey` IDs:** Whenever adding a new parser or chunk rule, emit a unique deterministic `blockKey`, check `keptBlockKeys`, and verify post-clean output with `MetadataEngineTest`.
 - **Keep APK size minimal:** Avoid heavy third-party image/metadata libraries; prefer focused pure-Kotlin binary parsers and vector drawables.
 - **Never add network or invasive permissions:** RemMeta is strictly offline (`0` `INTERNET` permission) and must stay clean for banking/UPI app security scanners.

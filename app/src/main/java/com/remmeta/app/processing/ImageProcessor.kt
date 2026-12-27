@@ -1,4 +1,4 @@
-package com.cleanmeta.app.processing
+package com.remmeta.app.processing
 
 import android.content.ContentValues
 import android.content.Context
@@ -10,13 +10,13 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
-import com.cleanmeta.app.metadata.CleanMode
-import com.cleanmeta.app.metadata.ImageFormat
-import com.cleanmeta.app.metadata.MetadataCopier
-import com.cleanmeta.app.metadata.MetadataEngine
-import com.cleanmeta.app.metadata.MetadataFinding
-import com.cleanmeta.app.metadata.StripOutcome
-import com.cleanmeta.app.util.FormatUtils
+import com.remmeta.app.metadata.CleanMode
+import com.remmeta.app.metadata.ImageFormat
+import com.remmeta.app.metadata.MetadataCopier
+import com.remmeta.app.metadata.MetadataEngine
+import com.remmeta.app.metadata.MetadataFinding
+import com.remmeta.app.metadata.StripOutcome
+import com.remmeta.app.util.FormatUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -84,7 +84,7 @@ data class ImageQueueItem(
 
     val hasAiOrProvenance: Boolean
         get() = findings.any {
-            it.category == com.cleanmeta.app.metadata.MetadataCategory.C2PA_JUMBF
+            it.category == com.remmeta.app.metadata.MetadataCategory.C2PA_JUMBF
         }
 }
 
@@ -213,9 +213,9 @@ class ImageProcessor(private val context: Context) {
                         if (originalFormat == ImageFormat.OTHER) {
                             onItemUpdated(started.copy(stageLabel = "Converting…"))
                             val preferPng = selectedBlocks.any {
-                                it.category == com.cleanmeta.app.metadata.MetadataCategory.C2PA_JUMBF ||
-                                    it.category == com.cleanmeta.app.metadata.MetadataCategory.TEXT_CHUNK ||
-                                    it.category == com.cleanmeta.app.metadata.MetadataCategory.RESOLUTION_BITS
+                                it.category == com.remmeta.app.metadata.MetadataCategory.C2PA_JUMBF ||
+                                    it.category == com.remmeta.app.metadata.MetadataCategory.TEXT_CHUNK ||
+                                    it.category == com.remmeta.app.metadata.MetadataCategory.RESOLUTION_BITS
                             } || item.fileName.endsWith(".png", true)
                             val reencoded = reencodeCleanBitmap(rawBytes, orientation = 1, preferPng = preferPng)
                                 ?: throw IllegalStateException("Unsupported or unreadable target image")

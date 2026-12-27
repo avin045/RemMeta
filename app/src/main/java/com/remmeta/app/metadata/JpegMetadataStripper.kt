@@ -1,4 +1,4 @@
-package com.cleanmeta.app.metadata
+package com.remmeta.app.metadata
 
 import java.io.ByteArrayOutputStream
 

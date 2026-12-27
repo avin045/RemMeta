@@ -1,4 +1,4 @@
-package com.cleanmeta.app.metadata
+package com.remmeta.app.metadata
 
 /**
  * Unified pure-Kotlin metadata detection, stripping, and post-clean verification engine.

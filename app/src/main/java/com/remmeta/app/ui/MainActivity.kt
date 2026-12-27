@@ -1,4 +1,4 @@
-package com.cleanmeta.app.ui
+package com.remmeta.app.ui
 
 import android.content.Context
 import android.content.Intent
@@ -19,21 +19,21 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cleanmeta.app.R
-import com.cleanmeta.app.databinding.ActivityMainBinding
-import com.cleanmeta.app.databinding.BottomSheetReportBinding
-import com.cleanmeta.app.databinding.BottomSheetRulesBinding
-import com.cleanmeta.app.metadata.CleanMode
-import com.cleanmeta.app.metadata.MetadataCopier
-import com.cleanmeta.app.metadata.MetadataEngine
-import com.cleanmeta.app.processing.BatchConfig
-import com.cleanmeta.app.processing.CopyBatchConfig
-import com.cleanmeta.app.processing.CopyTargetItem
-import com.cleanmeta.app.processing.ImageProcessor
-import com.cleanmeta.app.processing.ImageQueueItem
-import com.cleanmeta.app.processing.ItemStatus
-import com.cleanmeta.app.processing.SourceScanResult
-import com.cleanmeta.app.util.FormatUtils
+import com.remmeta.app.R
+import com.remmeta.app.databinding.ActivityMainBinding
+import com.remmeta.app.databinding.BottomSheetReportBinding
+import com.remmeta.app.databinding.BottomSheetRulesBinding
+import com.remmeta.app.metadata.CleanMode
+import com.remmeta.app.metadata.MetadataCopier
+import com.remmeta.app.metadata.MetadataEngine
+import com.remmeta.app.processing.BatchConfig
+import com.remmeta.app.processing.CopyBatchConfig
+import com.remmeta.app.processing.CopyTargetItem
+import com.remmeta.app.processing.ImageProcessor
+import com.remmeta.app.processing.ImageQueueItem
+import com.remmeta.app.processing.ItemStatus
+import com.remmeta.app.processing.SourceScanResult
+import com.remmeta.app.util.FormatUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -299,7 +299,7 @@ class MainActivity : AppCompatActivity() {
             val item = queue[i]
             if (item.status == ItemStatus.QUEUED && item.hasBeenScanned) {
                 val iccKeys = item.findings
-                    .filter { it.category == com.cleanmeta.app.metadata.MetadataCategory.ICC_PROFILE }
+                    .filter { it.category == com.remmeta.app.metadata.MetadataCategory.ICC_PROFILE }
                     .map { it.blockKey }
                     .toSet()
                 val updatedKept = if (activeMode == CleanMode.MATCH_ORIGINAL) {

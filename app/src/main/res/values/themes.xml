@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.CleanMeta" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.RemMeta" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_soft</item>
@@ -10,7 +10,7 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="Widget.CleanMeta.WorkerPill" parent="">
+    <style name="Widget.RemMeta.WorkerPill" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">28dp</item>
         <item name="android:layout_weight">1</item>

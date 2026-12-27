@@ -435,27 +435,27 @@
 
                     <TextView
                         android:id="@+id/workerSlot1"
-                        style="@style/Widget.CleanMeta.WorkerPill"
+                        style="@style/Widget.RemMeta.WorkerPill"
                         android:text="W1" />
 
                     <TextView
                         android:id="@+id/workerSlot2"
-                        style="@style/Widget.CleanMeta.WorkerPill"
+                        style="@style/Widget.RemMeta.WorkerPill"
                         android:text="W2" />
 
                     <TextView
                         android:id="@+id/workerSlot3"
-                        style="@style/Widget.CleanMeta.WorkerPill"
+                        style="@style/Widget.RemMeta.WorkerPill"
                         android:text="W3" />
 
                     <TextView
                         android:id="@+id/workerSlot4"
-                        style="@style/Widget.CleanMeta.WorkerPill"
+                        style="@style/Widget.RemMeta.WorkerPill"
                         android:text="W4" />
 
                     <TextView
                         android:id="@+id/workerSlot5"
-                        style="@style/Widget.CleanMeta.WorkerPill"
+                        style="@style/Widget.RemMeta.WorkerPill"
                         android:text="W5" />
                 </LinearLayout>
             </LinearLayout>

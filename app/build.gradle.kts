@@ -17,15 +17,15 @@ fun signingProp(propKey: String, envKey: String): String? =
         ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "com.cleanmeta.app"
+    namespace = "com.remmeta.app"
     compileSdk = 35
 
     defaultConfig {
         applicationId = "com.remmeta.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4.0"
+        versionCode = 6
+        versionName = "1.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -36,15 +36,11 @@ android {
     signingConfigs {
         create("release") {
             val storePath = signingProp("storeFile", "REMMETA_STORE_FILE")
-                ?: signingProp("storeFile", "CLEANMETA_STORE_FILE")
             if (storePath != null) {
                 storeFile = file(storePath)
                 storePassword = signingProp("storePassword", "REMMETA_STORE_PASSWORD")
-                    ?: signingProp("storePassword", "CLEANMETA_STORE_PASSWORD")
                 keyAlias = signingProp("keyAlias", "REMMETA_KEY_ALIAS")
-                    ?: signingProp("keyAlias", "CLEANMETA_KEY_ALIAS")
                 keyPassword = signingProp("keyPassword", "REMMETA_KEY_PASSWORD")
-                    ?: signingProp("keyPassword", "CLEANMETA_KEY_PASSWORD")
                 enableV1Signing = false
                 enableV2Signing = true
                 enableV3Signing = true

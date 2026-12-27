@@ -1,4 +1,4 @@
-package com.cleanmeta.app.ui
+package com.remmeta.app.ui
 
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
@@ -10,11 +10,11 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.cleanmeta.app.R
-import com.cleanmeta.app.databinding.ItemImageBinding
-import com.cleanmeta.app.processing.ImageQueueItem
-import com.cleanmeta.app.processing.ItemStatus
-import com.cleanmeta.app.util.FormatUtils
+import com.remmeta.app.R
+import com.remmeta.app.databinding.ItemImageBinding
+import com.remmeta.app.processing.ImageQueueItem
+import com.remmeta.app.processing.ItemStatus
+import com.remmeta.app.util.FormatUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

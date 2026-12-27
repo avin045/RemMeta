@@ -2,7 +2,7 @@
 
 ## 1. Permission & Manifest Audit
 
-Verified via `aapt2 dump permissions` and `aapt2 dump badging` on `RemMeta-v1.3.0.apk`:
+Verified via `aapt2 dump permissions` and `aapt2 dump xmltree` on `RemMeta-v1.4.1.apk`:
 
 | Permission / Flag | Status | Notes |
 |---|---|---|
@@ -13,8 +13,9 @@ Verified via `aapt2 dump permissions` and `aapt2 dump badging` on `RemMeta-v1.3.
 | `BIND_NOTIFICATION_LISTENER_SERVICE` | **NOT present** | Cannot inspect notifications |
 | `REQUEST_INSTALL_PACKAGES` | **NOT requested** | Cannot install other APKs |
 | `QUERY_ALL_PACKAGES` | **NOT requested** | Cannot enumerate installed apps |
-| `android:debuggable` | **`false`** | R8-minified release build |
+| `android:debuggable` | **`false`** | R8-shrunk release build (`-dontobfuscate` for readable symbols) |
 | `android:allowBackup` | **`false`** | Disables cloud/ADB app backup extraction |
+| `android:largeHeap` | **`false` (removed)** | Removed unnecessary heap flag in `v1.4.1` |
 | `WRITE_EXTERNAL_STORAGE` | `maxSdkVersion="28"` | Used **only** on Android 8–9; ignored on Android 10–15 |
 | `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Internal (AndroidX) | Standard non-exported broadcast guard |
 
@@ -24,10 +25,10 @@ Verified via `aapt2 dump permissions` and `aapt2 dump badging` on `RemMeta-v1.3.
 
 When earlier prototypes (`CleanMeta v1.0.0` / `v1.1.0`) triggered warnings in Paytm, the APK audit uncovered the exact cause:
 
-1. **Debug Signing Certificate (`CN=Android Debug`) — Fixed in `v1.2.0` / `v1.3.0`**
+1. **Debug Signing Certificate (`CN=Android Debug`) — Fixed in `v1.2.0`+**
    - Earlier builds used `signingConfigs.getByName("debug")` (`CN=Android Debug, O=Android, C=US`) with **v2-only** signing (`v3: false`).
    - Indian UPI/banking SDKs inspect `PackageManager.GET_SIGNING_CERTIFICATES` and explicitly flag non-system apps signed with the default Android Debug certificate as tampered or untrusted.
-   - **RemMeta v1.3.0** disables debug fallback in `app/build.gradle.kts` and is signed with a dedicated **RSA-4096** release certificate (`CN=RemMeta, OU=Release, O=RemMeta App, C=IN`) with **APK Signature Scheme v2 + v3** enabled.
+   - **RemMeta** disables debug fallback in `app/build.gradle.kts` and is signed with a dedicated **RSA-4096** release certificate (`CN=RemMeta, OU=Release, O=RemMeta App, C=IN`) with **APK Signature Scheme v2 + v3** enabled.
 
 2. **Installer Source Check (`installerPackageName != com.android.vending`)**
    - Some strict UPI/banking apps warn about **any** APK sideloaded via Chrome, Files, or ADB regardless of its certificate. If a generic "app from unknown source" warning persists even with a release-signed APK, only distributing via Google Play Store (e.g., Internal Testing or Internal App Sharing) satisfies an installer-origin check.
@@ -37,11 +38,33 @@ When earlier prototypes (`CleanMeta v1.0.0` / `v1.1.0`) triggered warnings in Pa
 
 ---
 
-## 3. Signing Your Own Release Build
+## 3. Handling `Android:Evo-gen [Trj]` (Avast / AVG / OEM Phone Manager False Positive)
+
+OEM phone scanners (such as Vivo iManager, Xiaomi/Redmi Security, Oppo/OnePlus/Realme, or Avast/AVG Mobile Security) use Avast's cloud/ML heuristic signature **`Android:Evo-gen [Trj]`**, which frequently false-positives on small, newly signed, sideloaded Android APKs.
+
+**Why RemMeta cannot act as a remote Trojan/backdoor:**
+- Zero `INTERNET` permission — cannot connect to any server or C2 host.
+- Zero Accessibility, Overlay, SMS, Notification Listener, `QUERY_ALL_PACKAGES`, or `REQUEST_INSTALL_PACKAGES` permissions.
+- Zero native `.so` libraries (`extractNativeLibs="false"`).
+
+**Structural hardening applied in `v1.4.1`:**
+1. Aligned `namespace`, Kotlin package paths (`com.remmeta.app.*`), styles (`Theme.RemMeta`), and manifest Activity (`com.remmeta.app.ui.MainActivity`) with `applicationId = "com.remmeta.app"` (removed the `com.cleanmeta.app` vs `com.remmeta.app` mismatch that heuristics flag as a repackaged app).
+2. Added `-dontobfuscate` to `app/proguard-rules.pro` while keeping R8 code & resource shrinking active, so class/method names stay readable to antivirus scanners instead of scrambled `a.a.b` bytecode.
+3. Removed the unnecessary `android:largeHeap="true"` manifest flag.
+
+**Permanent vendor-side resolution (for self-hosted / sideloaded builds):**
+1. Scan your APK at https://www.virustotal.com to confirm clean detection across other engines.
+2. Submit the APK + VirusTotal link as a false positive to Avast: https://www.avast.com/false-positive-file-form.php#android
+3. **Reuse one permanent release keystore** across all future versions instead of regenerating a new key per build — antivirus and Play Protect reputation is tied to the signing certificate, so rotating certificates resets trust to zero.
+4. For zero sideloading warnings across OEM scanners and UPI apps, publish via **Google Play Internal Testing / App Sharing** (`com.android.vending`).
+
+---
+
+## 4. Signing Your Own Release Build
 
 Private signing keys (`*.jks`, `*.keystore`) and `keystore.properties` are strictly gitignored — **never commit them**.
 
-### Generate a Release Keystore
+### Generate a Permanent Release Keystore
 ```bash
 keytool -genkeypair -v \
   -keystore remmeta-release.jks \
@@ -76,10 +99,11 @@ sha256sum app/build/outputs/apk/release/app-release.apk
 
 ---
 
-## 4. Official `RemMeta-v1.4.0.apk` Verification Details
+## 5. Official `RemMeta-v1.4.1.apk` Verification Details
 
-- **SHA-256 (APK):** `d7c796d65dde6bc6ffb79bdfb049b8b7a6612dc2b963cba7dcd7096a68a5f58f`
+- **SHA-256 (APK):** `ec639618fd52f4cafa3e2914c2dd973fb1a553c3614739c28a8b4e8b54f01603`
+- **Size:** `1,895,765` bytes (`1.81 MiB`)
 - **Signer DN:** `CN=RemMeta, OU=Release, O=RemMeta App, C=IN`
-- **Signer Certificate SHA-256:** `7dc67bee7c87d558a6c986f496f9ceab4cd6911eb48be0fb6f44644ed47e2d04`
+- **Signer Certificate SHA-256:** `e0560f2e4349c47b20cb44c5fb5da9882748410a3fd0530a8d70ba6ab9c8c632`
 - **Key Algorithm:** RSA 4096-bit
 - **Signature Schemes:** v2 (`true`), v3 (`true`)

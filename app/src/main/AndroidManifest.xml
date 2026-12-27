@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Needed only on Android 8-9 (API 26-28) when saving cleaned copies to Pictures/CleanMeta -->
+    <!-- Needed only on Android 8-9 (API 26-28) when saving cleaned copies to Pictures/RemMeta -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -12,8 +12,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:largeHeap="true"
-        android:theme="@style/Theme.CleanMeta">
+        android:theme="@style/Theme.RemMeta">
 
         <activity
             android:name=".ui.MainActivity"
@@ -23,7 +22,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Allow sharing images directly into CleanMeta from Gallery/Files -->
+            <!-- Allow sharing images directly into RemMeta from Gallery/Files -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

@@ -1,4 +1,4 @@
-package com.cleanmeta.app.util
+package com.remmeta.app.util
 
 import android.content.Context
 import android.graphics.Bitmap

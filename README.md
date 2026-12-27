@@ -1,9 +1,9 @@
 # RemMeta
 
-**Inspect, select, copy, and losslessly remove AI provenance & hidden metadata across images on Android — 100% offline, 5× parallel, and only 1.76 MiB.**
+**Inspect, select, copy, and losslessly remove AI provenance & hidden metadata across images on Android — 100% offline, 5× parallel, and only 1.81 MiB.**
 
-[![Release](https://img.shields.io/badge/release-v1.4.0-10B981)](https://github.com/avin045/RemMeta/releases/latest)
-[![APK Size](https://img.shields.io/badge/APK%20size-1.76%20MiB-0EA5E9)](https://github.com/avin045/RemMeta/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.4.1-10B981)](https://github.com/avin045/RemMeta/releases/latest)
+[![APK Size](https://img.shields.io/badge/APK%20size-1.81%20MiB-0EA5E9)](https://github.com/avin045/RemMeta/releases/latest)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-3DDC84)](https://github.com/avin045/RemMeta/releases/latest)
 [![Offline](https://img.shields.io/badge/network-0%20permissions%20(offline)-111A2E)](docs/SECURITY_AND_SIGNING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
@@ -12,20 +12,20 @@
 
 ## Download Latest APK
 
-Grab the signed release APK from the **[Releases page](https://github.com/avin045/RemMeta/releases/latest)** (or directly from [`apk/RemMeta-v1.4.0.apk`](apk/RemMeta-v1.4.0.apk)):
+Grab the signed release APK from the **[Releases page](https://github.com/avin045/RemMeta/releases/latest)** (or directly from [`apk/RemMeta-v1.4.1.apk`](apk/RemMeta-v1.4.1.apk)):
 
 | Field | Value |
 |---|---|
-| **Version** | `v1.4.0` (`versionCode = 5`) |
+| **Version** | `v1.4.1` (`versionCode = 6`) |
 | **Package ID** | `com.remmeta.app` |
-| **File** | `RemMeta-v1.4.0.apk` |
-| **Size** | **1.76 MiB** (`1,844,425` bytes) |
-| **SHA-256** | `d7c796d65dde6bc6ffb79bdfb049b8b7a6612dc2b963cba7dcd7096a68a5f58f` |
+| **File** | `RemMeta-v1.4.1.apk` |
+| **Size** | **1.81 MiB** (`1,895,765` bytes) |
+| **SHA-256** | `ec639618fd52f4cafa3e2914c2dd973fb1a553c3614739c28a8b4e8b54f01603` |
 | **Signing** | RSA-4096 release certificate (`CN=RemMeta, OU=Release, O=RemMeta App, C=IN`), APK Signature Scheme **v2 + v3** |
 | **Compatibility** | Android 8.0 Oreo (API 26) → Android 15 (API 35) |
 | **Output folder** | `Pictures/RemMeta/` (`_clean.<ext>` / `_meta.<ext>`), or **same selected folder** when **Modify original** is enabled |
 
-> **Upgrading from an older build?** If Android rejects an in-place update due to a rotated release certificate, uninstall the previous `RemMeta`/`CleanMeta` version first before installing `v1.4.0`.
+> **Upgrading from an older build?** If Android rejects an in-place update due to a rotated release certificate, uninstall the previous `RemMeta`/`CleanMeta` version first before installing `v1.4.1`.
 
 ---
 
@@ -135,7 +135,7 @@ See **[docs/METADATA_REFERENCE.md](docs/METADATA_REFERENCE.md)** for the full ta
 | **[docs/METADATA_REFERENCE.md](docs/METADATA_REFERENCE.md)** | Complete tag-by-tag specification covering ChatGPT (`caBX`), Claude (`APP11`), Gemini (`zTXt Raw APP1`), `original.jpg` ICC baseline, WebP `VP8X`, and GIF rules |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | System design, Mermaid diagrams for the 5-worker parallel pipeline & selective stripping, Scoped Storage / SAF overwrite mechanics, and APK size budget |
 | **[docs/SECURITY_AND_SIGNING.md](docs/SECURITY_AND_SIGNING.md)** | Zero-network permission audit, UPI/Paytm security warning root-cause analysis, and release keystore signing guide |
-| **[CHANGELOG.md](CHANGELOG.md)** | Version history (`v1.0.0` → `v1.3.0`) |
+| **[CHANGELOG.md](CHANGELOG.md)** | Version history (`v1.0.0` → `v1.4.1`) |
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Local setup, unit testing, adding new parsers, and PR checklist |
 
 ---
@@ -145,14 +145,14 @@ See **[docs/METADATA_REFERENCE.md](docs/METADATA_REFERENCE.md)** for the full ta
 ```text
 RemMeta/
 ├── apk/
-│   └── RemMeta-v1.4.0.apk                # Prebuilt release-signed APK (1.76 MiB, v2+v3)
+│   └── RemMeta-v1.4.1.apk                # Prebuilt release-signed APK (1.81 MiB, v2+v3)
 ├── app/
 │   ├── build.gradle.kts                  # com.remmeta.app, AGP 8.5.2, Kotlin 1.9.24, R8 + v2/v3 signing
-│   ├── proguard-rules.pro                # Minimal R8 keep rules
+│   ├── proguard-rules.pro                # R8 shrinking with -dontobfuscate for readable AV symbols
 │   └── src/
 │       ├── main/
 │       │   ├── AndroidManifest.xml       # Minimal permissions, SEND/SEND_MULTIPLE, FileProvider
-│       │   ├── java/com/cleanmeta/app/
+│       │   ├── java/com/remmeta/app/
 │       │   │   ├── metadata/             # Pure-Kotlin binary parsers, strippers & cross-format copier
 │       │   │   │   ├── BinaryHelpers.kt
 │       │   │   │   ├── GifMetadataStripper.kt
@@ -171,7 +171,7 @@ RemMeta/
 │       │   │   └── util/
 │       │   │       └── FormatUtils.kt
 │       │   └── res/                      # Material 3 light/dark themes, RemMeta icon & XML layouts
-│       └── test/java/com/cleanmeta/app/metadata/
+│       └── test/java/com/remmeta/app/metadata/
 │           ├── MetadataCopierTest.kt     # 6 JVM tests for same/cross-format selective metadata copying
 │           └── MetadataEngineTest.kt     # 7 JVM tests covering formats & selective keep
 ├── docs/
@@ -222,7 +222,7 @@ export REMMETA_KEY_PASSWORD=your_key_password
 gradle assembleRelease
 ```
 
-Output APK: `app/build/outputs/apk/release/app-release.apk` (~1.73 MiB).
+Output APK: `app/build/outputs/apk/release/app-release.apk` (~1.81 MiB).
 
 ---
 

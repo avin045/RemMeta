@@ -2,6 +2,14 @@
 
 All notable changes to **RemMeta** are documented here.
 
+## [1.4.1] — 2026-12-27
+### Fixed
+- **Reduced antivirus heuristic false positives (`Android:Evo-gen [Trj]`):**
+  - Aligned Android `namespace`, Kotlin package paths (`com.remmeta.app.*`), theme/style names (`Theme.RemMeta`, `Widget.RemMeta.WorkerPill`), and signing env vars (`REMMETA_*`) to match `applicationId = "com.remmeta.app"` (eliminates the repackaged/cloned-app namespace mismatch seen by Avast/AVG/OEM scanners).
+  - Added `-dontobfuscate` to `app/proguard-rules.pro` while keeping R8 code shrinking (`isMinifyEnabled = true`) and resource shrinking (`isShrinkResources = true`) so class and method names remain readable to heuristic scanners without bloating APK size.
+  - Removed unnecessary `android:largeHeap="true"` flag from `AndroidManifest.xml`.
+- Updated `docs/SECURITY_AND_SIGNING.md` with a dedicated **`Android:Evo-gen [Trj]`** guide (VirusTotal + Avast false-positive submission steps and single-keystore reputation advice).
+
 ## [1.4.0] — 2026-12-24
 ### Added
 - **`Copy Meta` tab** for selective cross-format metadata copying from **1 source image** into **1 or many target images** (processed **5× in parallel**).

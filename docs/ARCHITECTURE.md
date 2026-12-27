@@ -34,10 +34,10 @@ flowchart TD
 
 | Package | Responsibility | Framework Dependency |
 |---|---|---|
-| `com.cleanmeta.app.metadata` | Magic-byte detection, binary container parsers (JPEG, PNG, WebP, GIF), TIFF IFD reader, C2PA/JUMBF field extractor, zlib hex-profile decoder, selective `blockKey` stripping, and verification | **None** (100% pure Kotlin / JVM-testable) |
-| `com.cleanmeta.app.processing` | `ImageProcessor` managing bounded 5-worker concurrency (`Semaphore(5)`), live worker slot assignment (`W1`–`W5`), orientation baking, fallback bitmap re-encoding, safe in-place overwrite, and Scoped Storage saving | Android `ContentResolver`, `BitmapFactory`, `MediaStore`, `FileProvider` |
-| `com.cleanmeta.app.ui` | `MainActivity` (writable SAF picker, share receiver, mode & overwrite toggles, confirmation dialog, interactive checkbox inspector sheet) & `ImageQueueAdapter` (LRU-cached thumbnails, diffed updates) | AndroidX, Material 3, ViewBinding |
-| `com.cleanmeta.app.util` | `FormatUtils` (byte formatting, filename sanitization, `OpenableColumns` metadata lookup, downsampled `RGB_565` thumbnail loading) | Android `BitmapFactory`, `ContentResolver` |
+| `com.remmeta.app.metadata` | Magic-byte detection, binary container parsers (JPEG, PNG, WebP, GIF), TIFF IFD reader, C2PA/JUMBF field extractor, zlib hex-profile decoder, selective `blockKey` stripping, and verification | **None** (100% pure Kotlin / JVM-testable) |
+| `com.remmeta.app.processing` | `ImageProcessor` managing bounded 5-worker concurrency (`Semaphore(5)`), live worker slot assignment (`W1`–`W5`), orientation baking, fallback bitmap re-encoding, safe in-place overwrite, and Scoped Storage saving | Android `ContentResolver`, `BitmapFactory`, `MediaStore`, `FileProvider` |
+| `com.remmeta.app.ui` | `MainActivity` (writable SAF picker, share receiver, mode & overwrite toggles, confirmation dialog, interactive checkbox inspector sheet) & `ImageQueueAdapter` (LRU-cached thumbnails, diffed updates) | AndroidX, Material 3, ViewBinding |
+| `com.remmeta.app.util` | `FormatUtils` (byte formatting, filename sanitization, `OpenableColumns` metadata lookup, downsampled `RGB_565` thumbnail loading) | Android `BitmapFactory`, `ContentResolver` |
 
 ---
 
@@ -80,9 +80,9 @@ Many phone cameras save JPEGs rotated sideways with an EXIF `Orientation` tag (`
 
 ---
 
-## 6. Why the APK Is Only 1.73 MiB
+## 6. Why the APK Is Only 1.81 MiB
 
 - Native **Kotlin + Material 3 XML Views** (no Flutter/React Native/Compose runtime overhead)
 - Custom **pure-Kotlin binary parsers** (~1,000 lines, replacing multi-megabyte metadata libraries)
-- **R8 full shrinking** (`isMinifyEnabled = true`, `isShrinkResources = true`)
+- **R8 code & resource shrinking** (`isMinifyEnabled = true`, `isShrinkResources = true`, with `-dontobfuscate` to keep readable symbol names)
 - Vector-only icons and adaptive launcher art (no raster drawable bloat across `mdpi`–`xxxhdpi`)
